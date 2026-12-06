@@ -3754,6 +3754,12 @@ exo_icon_view_paint_item (ExoIconView     *icon_view,
 
   gtk_style_context_set_state (style_context, state);
 
+  if (item->selected)
+    {
+      gtk_render_background (style_context, cr, x, y, item->area.width, item->area.height);
+      gtk_render_frame (style_context, cr, x, y, item->area.width, item->area.height);
+    }
+
   for (lp = icon_view->priv->cell_list; lp != NULL; lp = lp->next)
     {
       info = EXO_ICON_VIEW_CELL_INFO (lp->data);
@@ -3776,14 +3782,6 @@ exo_icon_view_paint_item (ExoIconView     *icon_view,
                                               flags,
                                               &cell_area,
                                               &aligned_area);
-
-          gtk_render_background (style_context, cr,
-                                 aligned_area.x, aligned_area.y,
-                                 aligned_area.width, aligned_area.height);
-
-          gtk_render_frame (style_context, cr,
-                            aligned_area.x, aligned_area.y,
-                            aligned_area.width, aligned_area.height);
 
           /* draw outline if focused */
           if (flags & GTK_CELL_RENDERER_FOCUSED)
